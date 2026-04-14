@@ -1,0 +1,63 @@
+{
+  "name": "md-section-numbers",
+  "displayName": "Markdown Section Numbers",
+  "description": "Adds decimal section numbers to headings in Markdown documents.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "md-section-numbers.addNumbers",
+        "title": "Add Section Numbers",
+        "category": "Markdown"
+      },
+      {
+        "command": "md-section-numbers.removeNumbers",
+        "title": "Remove Section Numbers",
+        "category": "Markdown"
+      }
+    ],
+    "configuration": {
+      "title": "Markdown Section Numbers",
+      "properties": {
+        "md-section-numbers.includeH1": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, top-level H1 headings (#) are included in the decimal numbering scheme. When disabled (default), H1 is treated as the document title and left unnumbered."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceLangId == markdown",
+          "command": "md-section-numbers.addNumbers",
+          "group": "1_modification"
+        },
+        {
+          "when": "resourceLangId == markdown",
+          "command": "md-section-numbers.removeNumbers",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
